@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GlowFit AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg,#6a11cb,#2575fc);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+        }
+        .sidebar {
+            width: 250px;
+            background: #fff;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+        button {
+            background: linear-gradient(135deg,#6a11cb,#2575fc);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        select, input, textarea {
+            width: 100%;
+            margin: 8px 0 15px;
+            padding: 8px;
+        }
+        .hidden { display: none; }
+        .chat-box {
+            background: #fff;
+            padding: 10px;
+            border-radius: 6px;
+            height: 300px;
+            overflow-y: auto;
+            margin-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>✨ GlowFit AI</h1>
+    <p>AI Meets Style & Confidence</p>
+</header>
+
+<div class="container">
+    <div class="sidebar">
+        <h3>Features</h3>
+        <select id="featureSelect" onchange="switchFeature()">
+            <option value="fashion">👗 Fashion Styling</option>
+            <option value="chat">💬 AI Chat</option>
+            <option value="translator">🌐 Translator</option>
+        </select>
+    </div>
+
+    <div class="main">
+        <div id="fashion">
+            <h2>👗 AI Fashion Styling Advisor</h2>
+            <label>Upload Face Photo</label>
+            <input type="file" accept="image/*" onchange="previewImage(event)">
+            <img id="preview" width="200" style="margin-bottom:15px; display:none;">
+
+            <label>Gender</label>
+            <select><option>Male</option><option>Female</option></select>
+
+            <label>Dress Size</label>
+            <select><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option></select>
+
+            <label>Height (cm)</label>
+            <input type="number" value="165">
+
+            <label>Preferred Brands</label>
+            <select multiple>
+                <option>Zara</option>
+                <option>H&M</option>
+                <option>Nike</option>
+                <option>Adidas</option>
+                <option>Levi's</option>
+                <option>Biba</option>
+            </select>
+
+            <button onclick="analyze()">🎨 Analyze & Recommend</button>
+            <div id="fashionResult"></div>
+        </div>
+
+        <div id="chat" class="hidden">
+            <h2>💬 GlowFit AI Chat</h2>
+            <div class="chat-box" id="chatBox"></div>
+            <input id="chatInput" placeholder="Ask fashion questions">
+            <button onclick="sendChat()">Send</button>
+        </div>
+
+        <div id="translator" class="hidden">
+            <h2>🌐 Language Translator</h2>
+            <select><option>English</option><option>Hindi</option><option>Telugu</option><option>Spanish</option><option>French</option></select>
+            <select><option>English</option><option>Hindi</option><option>Telugu</option><option>Spanish</option><option>French</option></select>
+            <textarea placeholder="Enter text"></textarea>
+            <button onclick="translate()">🔄 Translate</button>
+            <pre id="translationResult"></pre>
+        </div>
+    </div>
+</div>
+
+<footer>
+    GlowFit • AI Meets Style • 2026
+</footer>
+
+<script>
+    function switchFeature() {
+        document.getElementById("fashion").classList.add("hidden");
+        document.getElementById("chat").classList.add("hidden");
+        document.getElementById("translator").classList.add("hidden");
+        document.getElementById(document.getElementById("featureSelect").value).classList.remove("hidden");
+    }
+
+    function previewImage(e) {
+        const img = document.getElementById("preview");
+        img.src = URL.createObjectURL(e.target.files[0]);
+        img.style.display = "block";
+    }
+
+    function analyze() {
+        document.getElementById("fashionResult").innerHTML = "<p><b>Skin Tone:</b> Medium<br>Best colors: Navy, Olive, Beige</p>";
+    }
+
+    function sendChat() {
+        const input = document.getElementById("chatInput");
+        const box = document.getElementById("chatBox");
+        box.innerHTML += `<p><b>You:</b> ${input.value}</p>`;
+        box.innerHTML += `<p><b>GlowFit:</b> AI response here...</p>`;
+        input.value = "";
+    }
+
+    function translate() {
+        document.getElementById("translationResult").innerText = "Translated text will appear here...";
+    }
+</script>
+
+</body>
+</html>
